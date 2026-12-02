@@ -3,7 +3,7 @@
 Publishes UPS telemetry from a [NUT](https://networkupstools.org/) server to
 MQTT as a single JSON payload per poll.
 
-Built on `python:3.13-alpine3.24` with
+Built on `python:3.15-alpine3.24` with
 [`ph4-nut2`](https://pypi.org/project/ph4-nut2/), a maintained fork of
 `nut2` that uses `telnetlib3` instead of the removed standard-library
 `telnetlib` module.
