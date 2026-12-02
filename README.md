@@ -3,8 +3,10 @@
 Publishes UPS telemetry from a [NUT](https://networkupstools.org/) server to
 MQTT as a single JSON payload per poll.
 
-Built on `python:3.12-alpine` — the `nut2` client library still imports
-`telnetlib`, which was removed from the standard library in Python 3.13.
+Built on `python:3.13-alpine3.24` with
+[`ph4-nut2`](https://pypi.org/project/ph4-nut2/), a maintained fork of
+`nut2` that uses `telnetlib3` instead of the removed standard-library
+`telnetlib` module.
 
 ## Usage
 
@@ -25,11 +27,15 @@ need any published ports. For a direct Docker run:
 docker run --rm --env-file .env ghcr.io/nforceroh/nut2mqtt:latest
 ```
 
+The MQTT and NUT connections use plain TCP; credentials and telemetry are not
+encrypted in transit. Keep them on a trusted network or use a VPN/tunnel.
+
 ## Configuration
 
 | Variable | Default | Description |
 | --- | --- | --- |
 | `MQTT_PUB_ROOT` | `UPS` | Topic the JSON payload is published to |
+| `MQTT_CLIENTID` | *(generated)* | MQTT client ID; a unique ID is generated when unset |
 | `MQTT_HOST` | `localhost` | MQTT broker host |
 | `MQTT_PORT` | `1883` | MQTT broker port |
 | `MQTT_USER` | *(empty)* | MQTT username; anonymous when unset |

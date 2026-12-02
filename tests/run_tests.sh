@@ -63,9 +63,10 @@ fi
 # --- static filesystem checks (need no external services) -------------------
 check "application module present" in_image 'test -f /app/nut2mqtt/main.py'
 check "python3 present" in_image 'command -v python3'
-check "python is 3.12" in_image 'python3 -c "import sys; sys.exit(0 if sys.version_info[:2] == (3, 12) else 1)"'
+check "python is 3.13" in_image 'python3 -c "import sys; sys.exit(0 if sys.version_info[:2] == (3, 13) else 1)"'
 check "paho-mqtt importable" in_image 'python3 -c "import paho.mqtt.client"'
 check "nut2 importable" in_image 'python3 -c "from nut2 import PyNUTClient"'
+check "telnetlib3 importable" in_image 'python3 -c "import telnetlib3"'
 check "application module compiles" in_image 'python3 -m py_compile /app/nut2mqtt/main.py'
 
 # --- default environment ----------------------------------------------------
